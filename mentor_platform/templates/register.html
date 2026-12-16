@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register · MentorLink{% endblock %}
+{% block content %}
+<form class="card narrow" method="post" data-validate>
+  <h2>Create your account</h2>
+  <label>Full name <input name="name" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Password <input type="password" name="password" minlength="6" required></label>
+  <label>I am a
+    <select name="role"><option value="student">Student</option><option value="mentor">Mentor</option></select>
+  </label>
+  <p class="error-text" hidden></p>
+  <button class="btn">Create account</button>
+  <p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</form>
+{% endblock %}

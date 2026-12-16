@@ -1,0 +1,50 @@
+ax{% extends "base.html" %}
+{% block title %}Mentor dashboard{% endblock %}
+{% block content %}
+<h1>Your mentoring dashboard</h1>
+
+<section class="card">
+  <h2>Your profile</h2>
+  <form method="post" action="{{ url_for('mentor_profile') }}" class="grid">
+    <label>Expertise <input name="expertise" value="{{ prof.expertise or '' }}" placeholder="python, web development" required></label>
+    <label>Availability <input name="availability" value="{{ prof.availability or '' }}" placeholder="Weekends, 6–8 pm" required></label>
+    <button class="btn">Save profile</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Student requests</h2>
+  {% for r in requests %}
+  <article class="task">
+    <div><strong>{{ r.name }}</strong><small>Interests: {{ r.interests }} · Goals: {{ r.goals }}</small></div>
+    <div class="row">
+      <form method="post" action="{{ url_for('respond', aid=r.id, action='accept') }}"><button class="btn small">Accept</button></form>
+      <form method="post" action="{{ url_for('respond', aid=r.id, action='reject') }}"><button class="btn small ghost">Decline</button></form>
+    </div>
+  </article>
+  {% else %}<p class="muted">No pending requests.</p>{% endfor %}
+</section>
+
+{% for s in students %}
+<section class="card">
+  <h2>{{ s.name }}</h2>
+  <div class="bar" data-pct="{{ s.pct }}"><span></span></div>
+  <p class="muted">{{ s.pct }}% of tasks complete</p>
+  {% for t in s.tasks %}
+  <article class="task col">
+    <div><strong>{{ t.title }}</strong> <span class="tag {{ t.status }}">{{ t.status }}</span>
+      {% if t.goal %}<small>Goal: {{ t.goal }}</small>{% endif %}</div>
+    <form method="post" action="{{ url_for('feedback', tid=t.id) }}" class="row">
+      <input name="feedback" value="{{ t.feedback or '' }}" placeholder="Write feedback or a suggestion" required>
+      <button class="btn small">Send feedback</button>
+    </form>
+  </article>
+  {% endfor %}
+  <form method="post" action="{{ url_for('add_task', aid=s.id) }}" class="row add">
+    <input name="goal" placeholder="Learning goal" required>
+    <input name="title" placeholder="Task" required>
+    <button class="btn small">Add task</button>
+  </form>
+</section>
+{% endfor %}
+{% endblock %}

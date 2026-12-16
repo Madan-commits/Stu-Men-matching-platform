@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Find the mentor who fits your goals, then see your progress add up.</h1>
+  <p>Students list their interests and goals, mentors share their expertise, and every task and feedback note stays in one place.</p>
+  <a class="btn" href="{{ url_for('register') }}">Create an account</a>
+  <a class="btn ghost" href="{{ url_for('login') }}">Log in</a>
+</section>
+<section class="steps">
+  <div><h3>Students</h3><p>Describe your skills and goals, then pick from mentors ranked by how well they match.</p></div>
+  <div><h3>Mentors</h3><p>Accept requests, set learning goals and tasks, and leave feedback as work gets done.</p></div>
+  <div><h3>Administrators</h3><p>Manage accounts and watch every mentorship's progress in a single report.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Student dashboard{% endblock %}
+{% block content %}
+<h1>Your learning dashboard</h1>
+
+<section class="card">
+  <h2>Your profile</h2>
+  <form method="post" action="{{ url_for('student_profile') }}" class="grid">
+    <label>Interests <input name="interests" value="{{ prof.interests or '' }}" placeholder="web development, data science" required></label>
+    <label>Skills <input name="skills" value="{{ prof.skills or '' }}" placeholder="python, html" required></label>
+    <label>Goals <input name="goals" value="{{ prof.goals or '' }}" placeholder="build a portfolio, get an internship" required></label>
+    <button class="btn">Save profile</button>
+  </form>
+</section>
+
+{% if asg %}
+<section class="card">
+  <h2>Mentor: {{ asg.mentor_name }}
+    <span class="tag {{ asg.status }}">{{ asg.status }}</span></h2>
+  {% if asg.status == 'pending' %}
+    <p class="muted">Waiting for {{ asg.mentor_name }} to accept your request.</p>
+  {% else %}
+    <div class="bar" data-pct="{{ pct }}"><span></span></div>
+    <p class="muted">{{ pct }}% of tasks complete</p>
+    {% for t in tasks %}
+    <article class="task">
+      <div>
+        <strong>{{ t.title }}</strong>
+        {% if t.goal %}<small>Goal: {{ t.goal }}</small>{% endif %}
+        {% if t.feedback %}<p class="feedback">Mentor feedback: {{ t.feedback }}</p>{% endif %}
+      </div>
+      <form method="post" action="{{ url_for('update_task', tid=t.id) }}">
+        <select name="status" data-autosubmit>
+          {% for s in ['todo','doing','done'] %}<option value="{{ s }}" {{ 'selected' if t.status == s }}>{{ s }}</option>{% endfor %}
+        </select>
+      </form>
+    </article>
+    {% else %}<p class="muted">Your mentor hasn't added tasks yet.</p>{% endfor %}
+  {% endif %}
+</section>
+{% else %}
+<section class="card">
+  <h2>Suggested mentors</h2>
+  {% for m in mentors %}
+  <article class="task">
+    <div><strong>{{ m.name }}</strong><small>{{ m.expertise }} · {{ m.availability }}</small></div>
+    <form method="post" action="{{ url_for('request_mentor', mentor_id=m.id) }}">
+      <span class="tag">{{ m.score }} shared topic{{ '' if m.score == 1 else 's' }}</span>
+      <button class="btn small">Request mentor</button>
+    </form>
+  </article>
+  {% else %}<p class="muted">Save your profile to see mentors ranked for you.</p>{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

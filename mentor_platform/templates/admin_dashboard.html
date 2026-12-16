@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<h1>Administrator</h1>
+<section class="stats">
+  <div><b>{{ stats.students }}</b> students</div>
+  <div><b>{{ stats.mentors }}</b> mentors</div>
+  <div><b>{{ stats.active }}</b> active mentorships</div>
+</section>
+
+<section class="card">
+  <h2>Manage students and mentors</h2>
+  <div class="scroll"><table>
+    <tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr>
+    {% for u in users %}
+    <tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+      <td><form method="post" action="{{ url_for('delete_user', uid=u.id) }}" data-confirm="Remove {{ u.name }}?">
+        <button class="btn small ghost">Remove</button></form></td></tr>
+    {% else %}<tr><td colspan="4" class="muted">No users yet.</td></tr>{% endfor %}
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>Assignments and progress report</h2>
+  <div class="scroll"><table>
+    <tr><th>Student</th><th>Mentor</th><th>Status</th><th>Progress</th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.student }}</td><td>{{ r.mentor }}</td><td><span class="tag {{ r.status }}">{{ r.status }}</span></td>
+      <td><div class="bar" data-pct="{{ r.pct }}"><span></span></div>{{ r.pct }}% ({{ r.done or 0 }}/{{ r.total }})</td></tr>
+    {% else %}<tr><td colspan="4" class="muted">No assignments yet.</td></tr>{% endfor %}
+  </table></div>
+</section>
+{% endblock %}
